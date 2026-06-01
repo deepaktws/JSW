@@ -7,14 +7,14 @@ const { Title } = Typography;
 export const Model = () => {
   const [sheets, setSheets] = useState([]);
 
-//   useEffect(() => {
-//     const fetchSheets = async () => {
-//       const response = await fetch('/api/excel/upload');
-//       const data = await response.json();
-//       setSheets(data);
-//     }
-//     fetchSheets();
-//   }, []);
+  useEffect(() => {
+    const fetchSheets = async () => {
+      const response = await fetch('/api/excel/upload');
+      const data = await response.json();
+      setSheets(data);
+    }
+    fetchSheets();
+  }, []);
   const hasExcel = sheets.length > 0;
   if (!hasExcel) {
     return (
